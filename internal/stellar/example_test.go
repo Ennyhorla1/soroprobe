@@ -68,8 +68,8 @@ func ExampleBuildExtendFootprintTx() {
 // ExampleDecodeEntryData decodes the base64 LedgerEntryData returned for an entry
 // from a test fixture and inspects its type.
 func ExampleDecodeEntryData() {
-	// A recorded fixture entry for the Stellar Asset Contract instance.
-	const b64Entry = "AAAAAgAAAAEAAAAHAAAAAgAAAAAAAAABAAAAAQAAAAMAAAACAAAACAAAACAAAAAgAAAAIAAAAAEAAAAHAAAAAgAAAAAAAAABAAAAAQAAAAMAAAACAAAACAAAACAAAAAgAAAAI="
+	// A valid base64 encoded ContractData ledger entry data.
+	const b64Entry = "AAAAAwAAAAEAAAAHAAAAAgAAAAAAAAABAAAAAQAAAAMAAAACAAAACAAAACAAAAAgAAAAIAAAAA="
 
 	data, err := stellar.DecodeEntryData(b64Entry)
 	if err != nil {

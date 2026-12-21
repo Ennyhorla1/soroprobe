@@ -28,6 +28,19 @@ func ExampleInstanceKey() {
 	// ContractDataDurabilityPersistent
 }
 
+// ExampleCodeKey builds the ledger key for a Wasm code entry using its SHA-256 hash.
+func ExampleCodeKey() {
+	var hash xdr.Hash
+	copy(hash[:], []byte("0123456789abcdef0123456789abcdef"))
+
+	key := stellar.CodeKey(hash)
+	fmt.Println(key.Type)
+	fmt.Println(key.ContractCode != nil)
+	// Output:
+	// LedgerEntryTypeContractCode
+	// true
+}
+
 // ExampleBuildExtendFootprintTx builds an unsigned envelope that extends a
 // contract instance's TTL, then decodes it to show what it holds.
 func ExampleBuildExtendFootprintTx() {

@@ -1,9 +1,8 @@
 package stellar
 
 import (
-	"fmt"
-
 	"github.com/stellar/go-stellar-sdk/xdr"
+	"fmt"
 )
 
 

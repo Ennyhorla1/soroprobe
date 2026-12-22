@@ -1,10 +1,10 @@
 package stellar
 
 import (
-	"github.com/stellar/go-stellar-sdk/xdr"
 	"fmt"
-)
 
+	"github.com/stellar/go-stellar-sdk/xdr"
+)
 
 func ExampleDecodeEntryData() {
 	var entry xdr.LedgerEntryData

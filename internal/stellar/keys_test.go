@@ -6,6 +6,7 @@ import (
 	"github.com/stellar/go-stellar-sdk/xdr"
 )
 
+
 func ExampleDecodeEntryData() {
 	var entry xdr.LedgerEntryData
 	entry.Type = xdr.LedgerEntryTypeAccount
@@ -34,5 +35,5 @@ func ExampleDecodeEntryData() {
 
 	fmt.Println(decoded.Type)
 	// Output:
-	// LedgerEntryTypeAccount
+	// ledgerEntryTypeAccount
 }

@@ -10,7 +10,7 @@ func ExampleDecodeEntryData() {
 	var entry xdr.LedgerEntryData
 	entry.Type = xdr.LedgerEntryTypeAccount
 	acc := xdr.AccountEntry{
-		AccountId:     xdr.MustAddress("GDGU3VPXQHOWIJMGDRM2SUZZGIZ2A2VCD5H24L77B42DRQY3GZZXHV7H").ToAccountId(),
+		AccountId:     xdr.MustAddress("GDGU3VPXQHOWIJMGDRM2SUZZGIZ2A2VCD5H24L77B42DRQY3GZZXHV7H"),
 		Balance:       100,
 		SeqNum:        1,
 		Flags:         0,

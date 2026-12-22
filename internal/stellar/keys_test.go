@@ -10,10 +10,12 @@ import (
 
 func ExampleDecodeEntryData() {
 	var entry xdr.LedgerEntryData
-	entry.Type = xdr.LedgerEntryTypeAccount
-	entry.Account = &xdr.AccountEntry{
-		AccountId: xdr.MustAddress("GBRPYHILSTCZ3BZJCPV7FVYU3TONTVNR3QA7IMEMVECIA5V7WUYETK7Z"),
-		Balance:   10000000,
+	entry.Type = xdr.LedgerEntryTypeContractData
+	entry.ContractData = &xdr.ContractDataEntry{
+		Contract: xdr.MustScAddress("CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"),
+		Key:      xdr.ScVal{Type: xdr.ScValTypeScvLedgerKeyContractInstance},
+		Durability: xdr.ContractDataDurabilityPersistent,
+		Val:      xdr.ScVal{Type: xdr.ScValTypeScvVoid},
 	}
 
 	base64Str, err := xdr.MarshalBase64(entry)
@@ -22,13 +24,13 @@ func ExampleDecodeEntryData() {
 		return
 	}
 
-	account, err := DecodeEntryData(base64Str)
+	decoded, err := DecodeEntryData(base64Str)
 	if err != nil {
 		fmt.Println("Error:", err)
 		return
 	}
 
-	fmt.Println(account.Account.Balance)
+	fmt.Println(decoded.Type)
 	// Output:
-	// 10000000
+	// LedgerEntryTypeContractData
 }
